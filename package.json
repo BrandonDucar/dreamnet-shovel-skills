@@ -1,0 +1,16 @@
+{
+  "name": "dreamnet-shovel-bundle-v1",
+  "version": "1.0.0",
+  "description": "Metals & Goldback Dealer Desk — 6-in-1 valuation, buy sheet generator, shockwave simulator, and formula-safe CSV exporter.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "metals-desk": "./bin/metals-desk-cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

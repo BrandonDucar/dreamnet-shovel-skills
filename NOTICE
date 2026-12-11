@@ -1,0 +1,14 @@
+Metals & Goldback Dealer Desk (`dreamnet-shovel-bundle-v1`)
+Copyright (c) 2026 Brandon Ducar
+
+License: MIT (see LICENSE)
+
+Honest Boundaries:
+- Zero external dependencies. Runs offline with Node.js >= 20.
+- Never fabricates live spot prices: `LIVE_FEED` quotes require an explicit `provider`,
+  positive finite prices, and a fresh ISO-8601 `observedAt` timestamp within `maxAgeSeconds`
+  (default 900s), failing closed with `STALE_SPOT_BLOCKED` when stale.
+- `MANUAL_DEALER_OVERRIDE` inputs are always explicitly labeled `MANUAL_OVERRIDE_LABELED`
+  in JSON and CSV outputs.
+- CSV export prefixes formula-leading characters (`=`, `+`, `-`, `@`, tab, CR) to mitigate
+  spreadsheet formula injection.
