@@ -1,14 +1,18 @@
 {
-  "name": "dreamnet-shovel-bundle-v1",
-  "version": "1.0.0",
-  "description": "Metals & Goldback Dealer Desk — 6-in-1 valuation, buy sheet generator, shockwave simulator, and formula-safe CSV exporter.",
+  "name": "dreamnet-shovel-skills",
+  "version": "1.1.0",
+  "description": "Zero-dependency Proof Gate CLI, workflow_acceptance.v1 Evidence Pack & Buyer Acceptance Verifier, MemFile <-> Hydrology GitLake Pin CLI, Goose QA recipes, verification skills, and Metals & Goldback Dealer Desk.",
   "type": "module",
   "license": "MIT",
   "bin": {
+    "proof-gate": "./bin/proof-gate-cli.mjs",
     "metals-desk": "./bin/metals-desk-cli.mjs"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "audit": "node ./bin/proof-gate-cli.mjs --audit .",
+    "bundle": "node ./scripts/package-cross-runtime-bundle.mjs",
+    "verify:sprint-example": "node ./bin/proof-gate-cli.mjs --verify-sprint-pack ./examples/lead-check-pack.json --now 2026-12-12T12:00:00.000Z"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,15 @@
+version: "1.0.0"
+title: "Verify-Before-Assert & Adversarial Code Review"
+description: "Hunts for silent fallbacks, unauthenticated routes, fake success statuses, and overstated claims before shipping."
+instructions: |
+  Assume the happy path works. Hunt aggressively for:
+  1. Unauthenticated mutation routes or missing secret fail-open defaults.
+  2. False-green status flips when upstream HTTP/DB calls fail.
+  3. Cryptographic downgrade paths (e.g., HMAC fallback on asymmetric keys) or stale cache reuse.
+  4. Unverified claims stated without file path, line number, or command output.
+  Report concrete exploits and exact minimal patches.
+prompt: "Run an adversarial audit on the target repository and return ranked critical findings with proof."
+activities:
+  - "Audit auth boundaries and fail-closed defaults"
+  - "Check for false-green error handling"
+  - "Produce ranked remediation list"

@@ -1,0 +1,253 @@
+{
+  "sprintId": "ducar-lead-check-sprint-example-v1",
+  "workflowName": "n8n Web Form to CRM Lead-Check Acceptance Sprint",
+  "offerUrl": "https://ducar-decision-audit.pages.dev/workflow-acceptance/lead-check/",
+  "environment": "synthetic_rehearsal",
+  "synthetic": true,
+  "operator": "ducar-acceptance-verifier",
+  "issuedAt": "2026-12-12T08:00:00.000Z",
+  "expiresAt": "2026-12-26T08:00:00.000Z",
+  "redactionPolicy": {
+    "policyVersion": "law6-redaction.v1",
+    "piiScrubbed": true,
+    "allowSyntheticInvalidDomainsOnly": true,
+    "scrubbedFieldClasses": [
+      "email",
+      "phone",
+      "webhook_secret",
+      "raw_payload_pii",
+      "local_paths"
+    ],
+    "retentionDays": 30
+  },
+  "inputs": {
+    "workflowId": "DreamNetPilot444",
+    "baselineVersion": "n8n-2.50.7",
+    "targetVersion": "n8n-3.5.6",
+    "expectedSpec": [
+      {
+        "id": "F01",
+        "team": "North",
+        "name": "Example A",
+        "email": "a@example.invalid",
+        "phone": "demo-A",
+        "source": "Search"
+      },
+      {
+        "id": "F02",
+        "team": "North",
+        "name": "Example B",
+        "email": "b@example.invalid",
+        "phone": "demo-B",
+        "source": "Social"
+      }
+    ],
+    "leadCheckReports": [
+      {
+        "synthetic": true,
+        "mode": "repeat",
+        "outcome": "Hold",
+        "expected": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social"
+          }
+        ],
+        "first": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          }
+        ],
+        "replay": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R42"
+          }
+        ],
+        "initial": [
+          "F02 missing"
+        ],
+        "issues": [
+          "F01 duplicate",
+          "F02 missing"
+        ]
+      },
+      {
+        "synthetic": true,
+        "mode": "fixed",
+        "outcome": "Pass",
+        "expected": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social"
+          }
+        ],
+        "first": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social",
+            "receipt": "R42"
+          }
+        ],
+        "replay": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social",
+            "receipt": "R42"
+          }
+        ],
+        "initial": [],
+        "issues": []
+      }
+    ]
+  },
+  "diff": {
+    "summary": "Alias mobile tel and email_address fields; enforce idempotent F01/F02 CRM upsert key on retry",
+    "baseRef": "n8n-2.50.7",
+    "headRef": "n8n-v3.5.6-fixed-mapping",
+    "filesChangedCount": 1,
+    "patchReceipt": {
+      "schema": "patch-receipt.v1",
+      "status": "issued",
+      "repo_path": "/workspace/sprint/ducar-lead-check-demo",
+      "repo_remote": "https://github.com/example-org/n8n-lead-check.git",
+      "base_ref": "n8n-v2.50.7",
+      "base_sha": "1111111111111111111111111111111111111111",
+      "head_ref": "n8n-v3.5.6-fixed-mapping",
+      "head_sha": "2222222222222222222222222222222222222222",
+      "diff_sha256": "1485ee82c604d1bb8f46e2c237e6e5071520dfb6f111c7d0ac99de3125be9f7d",
+      "files_changed": [
+        {
+          "path": "workflows/lead-check.json",
+          "added": 14,
+          "deleted": 4,
+          "binary": false
+        }
+      ],
+      "total_changed_lines": 18,
+      "bounds": {
+        "allowed_globs": [
+          "workflows/*.json"
+        ],
+        "max_files": 3,
+        "max_changed_lines": 100
+      },
+      "checks": [
+        {
+          "name": "test_command_passes",
+          "pass": true,
+          "detail": "node lead-check.js exited 0"
+        }
+      ],
+      "violations": [],
+      "test": {
+        "command": "node lead-check.js",
+        "exit_code": 0,
+        "output_sha256": "4b6cd52b9fc958d7ece25a7943001571ef49d8711c7ea056ddfd8ad087007a8f",
+        "output_bytes": 833,
+        "pass": true
+      },
+      "declared_at": "2026-12-12T07:00:00Z",
+      "issued_at": "2026-12-12T07:30:00Z",
+      "issuer": "ducar-sprint-verifier",
+      "signed": false,
+      "signature": null,
+      "receipt_id": "2e15738197ba54c16fbdc25ea6f8b0094a37f3959787faeedc5a9c09a603a1fa"
+    }
+  },
+  "testResults": {
+    "command": "node lead-check.js && node test.cjs",
+    "outcome": "Pass",
+    "passed": 13,
+    "failed": 0,
+    "negativeCount": 3,
+    "outputSha256": "ef5906ac4ac32b74529f520e61e2eb6e01c38230957880e5600457b4d42eec81",
+    "cases": [
+      {
+        "id": "repeat-duplicate-hold",
+        "kind": "negative",
+        "status": "Pass",
+        "issues": [
+          "F01 duplicate",
+          "F02 missing"
+        ]
+      },
+      {
+        "id": "fixed-replay-pass",
+        "kind": "positive",
+        "status": "Pass",
+        "issues": []
+      }
+    ]
+  }
+}

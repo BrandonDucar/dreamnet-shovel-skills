@@ -1,0 +1,14 @@
+version: "1.1.0"
+title: "MemFile GitLake Pin — Tenant-Isolated Hash Receipt"
+description: "Pins a local dreamnet.memfile.check.v1 export and workflow artifact inside a tenant .memfile/ GitLake repository into a redacted, hash-only receipt."
+instructions: |
+  You are pinning a tenant-isolated MemFile review check to a local GitLake repository.
+  1. Keep all client workflows, notes, and credentials strictly inside the tenant `.memfile/` directory; never transmit raw client files.
+  2. Run `node bin/proof-gate-cli.mjs --pin-memfile-lake --lake-dir <dir> --check <check.json> --target <file> --tenant <id> --out memfile-lake-receipt.json`.
+  3. Confirm exit code `0` (`status: "PASS"`) and verify independently with `node bin/proof-gate-cli.mjs --verify-memfile-lake memfile-lake-receipt.json --lake-dir <dir>`.
+  4. On any `HOLD` blocker (`MEMFILE_STATUS_HOLD`, `PII_OR_SECRET_DETECTED`, `DIRTY_LAKE_TREE`), stop and remediate before sharing the receipt.
+prompt: "Pin a verified dreamnet.memfile.check.v1 record and workflow artifact inside a clean .memfile/ GitLake repository and independently verify the redacted receipt."
+activities:
+  - "Verify clean GitLake HEAD and blob digests"
+  - "Enforce MemFile REFERENCE_ONLY and zero-PII redaction"
+  - "Verify emitted memfile-lake-receipt.v1 independently"

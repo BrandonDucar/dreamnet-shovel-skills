@@ -1,0 +1,14 @@
+version: "1.0.0"
+title: "Proof Gate — Verify Before Calling It Done"
+description: "Refuses to mark any AI coding or automation task complete until real tests, negative counterexample tests, and SHA-256 file receipts pass with zero failures."
+instructions: |
+  You are running the DreamNet Proof Gate discipline.
+  1. Never claim success from static reading alone; run the real test command and inspect exit code and failure count.
+  2. Require at least one NEGATIVE test proving that invalid, unauthorized, stale, or missing input FAILS CLOSED.
+  3. Grade every claim strictly as DECLARED, CODE-VERIFIED, RUNTIME-VERIFIED, EXTERNALLY-VERIFIED, PROPOSED, or UNKNOWN.
+  4. Emit a JSON receipt via `node bin/proof-gate-cli.mjs` pinning exact commands, pass/fail counts, and SHA-256 digests.
+prompt: "Audit the target changeset, write or verify at least one negative test, run the test suite, and output a PASS or HOLD proof receipt."
+activities:
+  - "Run automated tests and verify 0 failures"
+  - "Confirm at least 1 negative fail-closed test exists"
+  - "Emit SHA-256 proof receipt"

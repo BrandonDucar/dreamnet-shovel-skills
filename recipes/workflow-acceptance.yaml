@@ -1,0 +1,14 @@
+version: "1.0.0"
+title: "Workflow Acceptance Sprint — Evidence Pack & Buyer Sign-Off"
+description: "Compiles redacted workflow acceptance runs into tamper-evident SHA-256 packs, checks zero-PII and freshness bounds, and verifies buyer-signable acceptance receipts."
+instructions: |
+  You are running the Workflow Acceptance Sprint verification sequence.
+  1. Never accept a workflow cutover from "all green" UI indicators alone; require baseline, negative/duplicate-retry counterexample, and corrected-mapping verification.
+  2. Build the evidence pack with `node bin/proof-gate-cli.mjs --build-sprint-pack <input.json> --out pack.json`.
+  3. Independently verify the pack with `node bin/proof-gate-cli.mjs --verify-sprint-pack pack.json` (must exit 0, zero PII, unexpired window).
+  4. Bind buyer confirmation with `node bin/proof-gate-cli.mjs --buyer-accept pack.json --acceptance accept.json --out buyer-receipt.json` and verify via `--verify-buyer-receipt`.
+prompt: "Build and independently verify a redacted workflow_acceptance.v1 evidence pack and buyer acceptance receipt without exposing PII or skipping negative tests."
+activities:
+  - "Scrub PII and pin redactionPolicySha256"
+  - "Bind inputs, diff, and testResults SHA-256 digests"
+  - "Verify unexpired pack and emit buyer-signable receipt"

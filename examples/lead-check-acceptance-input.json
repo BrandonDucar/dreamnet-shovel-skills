@@ -1,0 +1,9 @@
+{
+  "acceptedByName": "Example Agency Sponsor (Synthetic)",
+  "acceptedByRole": "Operations Lead",
+  "acceptedAt": "2026-12-12T09:00:00.000Z",
+  "evidencePackSha256": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da",
+  "confirmationChannel": "email",
+  "confirmationRefDigest": "3847d51f5f853be78e7ff88a2a2b86e6da292ed619099955fbb9ebfb64fdb20d",
+  "closeId": "c-sprint-ducar-lead-check-example-01"
+}

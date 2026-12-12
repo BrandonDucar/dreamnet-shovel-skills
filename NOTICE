@@ -1,14 +1,20 @@
-Metals & Goldback Dealer Desk (`dreamnet-shovel-bundle-v1`)
+DreamNet Proof & Verification Shovel Skills Pack (`dreamnet-shovel-skills` v1.1.0)
 Copyright (c) 2026 Brandon Ducar
 
 License: MIT (see LICENSE)
 
 Honest Boundaries:
 - Zero external dependencies. Runs offline with Node.js >= 20.
-- Never fabricates live spot prices: `LIVE_FEED` quotes require an explicit `provider`,
-  positive finite prices, and a fresh ISO-8601 `observedAt` timestamp within `maxAgeSeconds`
-  (default 900s), failing closed with `STALE_SPOT_BLOCKED` when stale.
-- `MANUAL_DEALER_OVERRIDE` inputs are always explicitly labeled `MANUAL_OVERRIDE_LABELED`
-  in JSON and CSV outputs.
-- CSV export prefixes formula-leading characters (`=`, `+`, `-`, `@`, tab, CR) to mitigate
-  spreadsheet formula injection.
+- `proof-gate-cli.mjs` emits SHA-256 integrity receipts (`dreamnet.proof-gate.v1`),
+  `workflow_acceptance.v1` packs, buyer acceptance receipts, and MemFile GitLake
+  pins (`dreamnet.hydrology.memfile-lake-receipt.v1`), not cryptographic identity
+  signatures. Integrity proves tamper-evidence against recorded digests, not remote
+  approval, live CRM execution, or deployment authorization.
+- Skill contracts and Goose YAML recipes guide verification workflows and do not grant
+  permission to deploy, publish, move funds, or mutate production systems.
+- Metals & Goldback Dealer Desk (`src/metals-engine.mjs`) never fabricates live spot
+  prices: `LIVE_FEED` quotes require an explicit `provider`, positive finite prices,
+  and a fresh ISO-8601 `observedAt` timestamp within `maxAgeSeconds` (default 900s),
+  failing closed with `STALE_SPOT_BLOCKED` when stale. `MANUAL_DEALER_OVERRIDE` inputs
+  stay explicitly labeled `MANUAL_OVERRIDE_LABELED` in JSON and CSV outputs, and CSV
+  exports sanitize spreadsheet formula-leading characters (`=`, `+`, `-`, `@`, tab, CR).

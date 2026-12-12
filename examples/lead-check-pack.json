@@ -1,0 +1,238 @@
+{
+  "schema": "dreamnet.proofdrop.workflow_acceptance.v1",
+  "sprintId": "ducar-lead-check-sprint-example-v1",
+  "workflowName": "n8n Web Form to CRM Lead-Check Acceptance Sprint",
+  "offerUrl": "https://ducar-decision-audit.pages.dev/workflow-acceptance/lead-check/",
+  "offerPriceUsd": 2500,
+  "environment": "synthetic_rehearsal",
+  "synthetic": true,
+  "issuedAt": "2026-12-12T08:00:00.000Z",
+  "expiresAt": "2026-12-26T08:00:00.000Z",
+  "customerAcceptance": false,
+  "signableForDelivery": true,
+  "redactionPolicy": {
+    "policyVersion": "law6-redaction.v1",
+    "piiScrubbed": true,
+    "allowSyntheticInvalidDomainsOnly": true,
+    "scrubbedFieldClasses": [
+      "email",
+      "local_paths",
+      "phone",
+      "raw_payload_pii",
+      "webhook_secret"
+    ],
+    "retentionDays": 30,
+    "policySha256": "42895a01588e2ed0b3a7ed12f8f8511ca6936342ef59b7c16980ffffaa9ec79d"
+  },
+  "inputs": {
+    "workflowId": "DreamNetPilot444",
+    "baselineVersion": "n8n-2.50.7",
+    "targetVersion": "n8n-3.5.6",
+    "expectedSpecDigest": "9031385eb1378ffb4a989a14140f42cdb56ecc0e4a8bbb01dc3ac35c7f082ae2",
+    "leadCheckReports": [
+      {
+        "synthetic": true,
+        "mode": "repeat",
+        "outcome": "Hold",
+        "expected": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social"
+          }
+        ],
+        "first": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          }
+        ],
+        "replay": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R42"
+          }
+        ],
+        "initial": [
+          "F02 missing"
+        ],
+        "issues": [
+          "F01 duplicate",
+          "F02 missing"
+        ]
+      },
+      {
+        "synthetic": true,
+        "mode": "fixed",
+        "outcome": "Pass",
+        "expected": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social"
+          }
+        ],
+        "first": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social",
+            "receipt": "R42"
+          }
+        ],
+        "replay": [
+          {
+            "id": "F01",
+            "team": "North",
+            "name": "Example A",
+            "email": "a@example.invalid",
+            "phone": "demo-A",
+            "source": "Search",
+            "receipt": "R41"
+          },
+          {
+            "id": "F02",
+            "team": "North",
+            "name": "Example B",
+            "email": "b@example.invalid",
+            "phone": "demo-B",
+            "source": "Social",
+            "receipt": "R42"
+          }
+        ],
+        "initial": [],
+        "issues": []
+      }
+    ],
+    "rawInputsDigest": "4fb3d99b26bf074900d421bf91490de6c4a80e05551e2f63c11d7b267e515f93"
+  },
+  "diff": {
+    "summary": "Alias mobile tel and email_address fields; enforce idempotent F01/F02 CRM upsert key on retry",
+    "baseRef": "n8n-2.50.7",
+    "headRef": "n8n-v3.5.6-fixed-mapping",
+    "diffSha256": "1485ee82c604d1bb8f46e2c237e6e5071520dfb6f111c7d0ac99de3125be9f7d",
+    "filesChangedCount": 1,
+    "patchReceipt": {
+      "schema": "patch-receipt.v1",
+      "receiptId": "2e15738197ba54c16fbdc25ea6f8b0094a37f3959787faeedc5a9c09a603a1fa",
+      "baseSha": "1111111111111111111111111111111111111111",
+      "headSha": "2222222222222222222222222222222222222222",
+      "diffSha256": "1485ee82c604d1bb8f46e2c237e6e5071520dfb6f111c7d0ac99de3125be9f7d",
+      "signed": false
+    }
+  },
+  "testResults": {
+    "command": "node lead-check.js && node test.cjs",
+    "outcome": "Pass",
+    "passed": 13,
+    "failed": 0,
+    "negativeCount": 3,
+    "outputSha256": "ef5906ac4ac32b74529f520e61e2eb6e01c38230957880e5600457b4d42eec81",
+    "cases": [
+      {
+        "id": "repeat-duplicate-hold",
+        "kind": "negative",
+        "status": "Pass",
+        "issues": [
+          "F01 duplicate",
+          "F02 missing"
+        ]
+      },
+      {
+        "id": "fixed-replay-pass",
+        "kind": "positive",
+        "status": "Pass",
+        "issues": []
+      }
+    ]
+  },
+  "pinnedFiles": {},
+  "hashes": {
+    "inputsSha256": "4a0727e7195822ba6de3305945afb5237b2b1bd895ba08da37c48164d8cae10a",
+    "diffSha256": "a5001bae1a25295ce545333da3efadd5e8219c0df944f9a2af4aa1368190b308",
+    "testResultsSha256": "b0e3d9ee0acbbdf14f600922c37fa16e919d6f1cd4e93a78f8bebe38cc7ebce4",
+    "redactionPolicySha256": "42895a01588e2ed0b3a7ed12f8f8511ca6936342ef59b7c16980ffffaa9ec79d",
+    "pinnedFilesSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "packDigest": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da"
+  },
+  "evidenceBoundary": {
+    "authorityGranted": false,
+    "executionAllowed": false,
+    "liveProductionTrafficModified": false,
+    "spendUsd": 0,
+    "unsignedHashOnly": true
+  },
+  "proofDropProjection": {
+    "app": "Proof Drop",
+    "proofKind": "delivery",
+    "title": "Workflow Acceptance Pack: n8n Web Form to CRM Lead-Check Acceptance Sprint",
+    "detail": "sprintId=ducar-lead-check-sprint-example-v1; env=synthetic_rehearsal; outcome=Pass; packDigest=2896ace74bdae538",
+    "operator": "ducar-acceptance-verifier",
+    "createdAt": "2026-12-12T08:00:00.000Z",
+    "networkTargets": [
+      "base",
+      "pi-network"
+    ],
+    "schema": "dreamnet.proofdrop.local.v1",
+    "profile": {
+      "scope": "workflow-acceptance",
+      "sprintId": "ducar-lead-check-sprint-example-v1",
+      "packDigest": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da",
+      "signableForDelivery": true
+    },
+    "receiptHash": "58cbf991bf7cc8dd3f1ad5d8da3845cff6b3b3d0230a8df1c597b4d609681a9e"
+  }
+}

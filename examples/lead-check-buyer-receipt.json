@@ -1,0 +1,56 @@
+{
+  "schema": "dreamnet.workflow_acceptance.buyer_receipt.v1",
+  "compatibleWith": [
+    "patch-receipt.v1",
+    "dreamclose.workflow_acceptance_adapter.v1",
+    "dreamnet.proofdrop.local.v1"
+  ],
+  "status": "accepted",
+  "sprintId": "ducar-lead-check-sprint-example-v1",
+  "workflowName": "n8n Web Form to CRM Lead-Check Acceptance Sprint",
+  "closeId": "c-sprint-ducar-lead-check-example-01",
+  "evidencePackSha256": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da",
+  "proofDropReceiptHash": "58cbf991bf7cc8dd3f1ad5d8da3845cff6b3b3d0230a8df1c597b4d609681a9e",
+  "patchReceiptDiffSha256": "1485ee82c604d1bb8f46e2c237e6e5071520dfb6f111c7d0ac99de3125be9f7d",
+  "acceptedByName": "Example Agency Sponsor (Synthetic)",
+  "acceptedByRole": "Operations Lead",
+  "acceptedAt": "2026-12-12T09:00:00.000Z",
+  "packIssuedAt": "2026-12-12T08:00:00.000Z",
+  "packExpiresAt": "2026-12-26T08:00:00.000Z",
+  "confirmationChannel": "email",
+  "confirmationRefDigest": "3847d51f5f853be78e7ff88a2a2b86e6da292ed619099955fbb9ebfb64fdb20d",
+  "customerAcceptance": true,
+  "authorityGranted": false,
+  "executionAllowed": false,
+  "signed": false,
+  "signing": "unsigned v1.0 — canonical SHA-256 integrity; buyer channel reference pinned via confirmationRefDigest",
+  "signature": null,
+  "acceptanceReceiptId": "de4babca8c02ba943b9322487568a490d15d7f6672c54730ebeefdc0ff1cb169",
+  "dreamClosePayloads": {
+    "schema": "dreamclose.workflow_acceptance_adapter.v1",
+    "closeId": "c-sprint-ducar-lead-check-example-01",
+    "paymentSchedule": "single",
+    "offerPriceUsd": 2500,
+    "buildChecklistRequest": {
+      "step": "build",
+      "note": "Verified dreamnet.proofdrop.workflow_acceptance.v1 evidence pack 2896ace74bdae538",
+      "evidence": {
+        "sha256": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da",
+        "schema": "dreamnet.proofdrop.workflow_acceptance.v1",
+        "artifactRef": "proofdrop:58cbf991bf7cc8dd3f1ad5d8da3845cff6b3b3d0230a8df1c597b4d609681a9e"
+      }
+    },
+    "handoverChecklistRequest": {
+      "step": "handover",
+      "note": "Buyer accepted exact pack digest via email",
+      "buyerAcceptance": {
+        "acceptedByName": "Example Agency Sponsor (Synthetic)",
+        "acceptedAt": "2026-12-12T09:00:00.000Z",
+        "evidencePackSha256": "2896ace74bdae538ea15326e4bba8f2746b8c5f3e4eb5f0b5c2a451aca8dc3da",
+        "confirmationChannel": "email",
+        "confirmationRefDigest": "3847d51f5f853be78e7ff88a2a2b86e6da292ed619099955fbb9ebfb64fdb20d",
+        "acceptanceReceiptId": "de4babca8c02ba943b9322487568a490d15d7f6672c54730ebeefdc0ff1cb169"
+      }
+    }
+  }
+}

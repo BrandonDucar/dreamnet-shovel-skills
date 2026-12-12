@@ -1,0 +1,13 @@
+version: "1.0.0"
+title: "Visual Trash-Check — Real Browser Eye QA"
+description: "Prevents shipping broken, cheap, or misaligned web pages and marketing graphics by forcing real desktop + mobile browser inspection before launch."
+instructions: |
+  1. Render the target HTML/URL in a real headless or live browser at desktop (1440px) and mobile (390px) viewports.
+  2. Check for clipped text, broken images, console errors, horizontal overflow, unreadable contrast, or placeholder copy.
+  3. Never approve an animated surface that only pans a static image; real motion or crisp interactive UI only.
+  4. Return PASS only with captured screenshots and explicit defect-free confirmation.
+prompt: "Inspect the target URL or preview page across desktop and mobile viewports and report PASS or exact visual fixes required."
+activities:
+  - "Capture desktop 1440px and mobile 390px views"
+  - "Audit typography, contrast, layout overflow, and broken assets"
+  - "Emit visual QA verdict"
